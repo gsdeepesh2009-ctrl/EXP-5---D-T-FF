@@ -16,11 +16,40 @@ Q(next) = T ⊕ Q   (Q(next) = Q if T = 0, Q(next) = Q' if T = 1)
 
 ## Design / RTL Program
 ```
-/ gedit dff_tff.v
+module dff (
+    input  wire clk,   // clock
+    input  wire rst,   // asynchronous active-high reset
+    input  wire D,     // data input
+    output reg  Q      // output
+);
 
-module dff ( input wire clk, // clock input wire rst, // asynchronous active-high reset input wire D, // data input output reg Q // output ); always @(posedge clk or posedge rst) begin if (rst) Q <= 1'b0; else Q <= D; end endmodule
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            Q <= 1'b0;
+        else
+            Q <= D;
+    end
 
-module tff ( input wire clk, // clock input wire rst, // asynchronous active-high reset input wire T, // toggle input output reg Q // output ); always @(posedge clk or posedge rst) begin if (rst) Q <= 1'b0; else if (T) Q <= ~Q; else Q <= Q; end endmodule
+endmodule
+
+
+module tff (
+    input  wire clk,   // clock
+    input  wire rst,   // asynchronous active-high reset
+    input  wire T,     // toggle input
+    output reg  Q      // output
+);
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            Q <= 1'b0;
+        else if (T)
+            Q <= ~Q;
+        else
+            Q <= Q;
+    end
+
+endmodule
 ```
 ## Testbench Program
 ```
